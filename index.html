@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kikuu · prime food hall</title>
+  <!-- Font Awesome 6 (clean icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #fcf8f4;
+      color: #1e1e1e;
+      line-height: 1.5;
+    }
+
+    /* mature palette — deep orange, warm red, charcoal, off-white */
+    :root {
+      --primary: #c73b0b;      /* rich burnt orange */
+      --primary-dark: #a32e0a;
+      --accent: #b8121a;        /* deep red */
+      --soft-bg: #f4ece4;
+      --card-bg: #ffffff;
+      --text: #26211e;
+      --text-light: #5b534e;
+      --border-light: #e2d9d2;
+      --shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0,0,0,0.02);
+      --hover-shadow: 0 30px 45px -12px rgba(199, 59, 11, 0.25);
+    }
+
+    /* smooth, minimal */
+    html { scroll-behavior: smooth; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ----- NAVIGATION (refined) ----- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 6%;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      backdrop-filter: blur(4px);
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #1e1e1e;
+    }
+    .logo span {
+      color: var(--primary);
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 450;
+      color: var(--text-light);
+    }
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+      border-bottom: 1.5px solid transparent;
+      padding-bottom: 4px;
+      font-size: 0.98rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 1.6rem;
+      font-size: 1.2rem;
+      color: #2e2a27;
+    }
+    .nav-icons i { cursor: pointer; transition: 0.15s; }
+    .nav-icons i:hover { color: var(--primary); }
+
+    /* ----- HERO (sophisticated) ----- */
+    .hero {
+      background: #f0e7e0;
+      padding: 3.5rem 6%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 450;
+      color: #1e1b18;
+      line-height: 1.2;
+    }
+    .hero-text h1 strong {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .hero-text p {
+      font-size: 1.1rem;
+      margin: 1.2rem 0 2.2rem;
+      color: var(--text-light);
+      max-width: 480px;
+    }
+    .search-bar {
+      background: white;
+      border-radius: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0.2rem 0.2rem 0.2rem 1.8rem;
+      max-width: 560px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+      border: 1px solid #ded3ca;
+    }
+    .search-bar i { color: var(--primary); font-size: 1.2rem; }
+    .search-bar input {
+      border: none;
+      padding: 0.9rem 0.8rem;
+      font-size: 1rem;
+      flex: 1;
+      outline: none;
+      background: transparent;
+    }
+    .search-bar button {
+      background: var(--primary);
+      border: none;
+      color: white;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      font-size: 0.95rem;
+    }
+    .search-bar button:hover { background: var(--primary-dark); }
+    .hero-image img {
+      max-width: 320px;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    /* section containers */
+    .section {
+      padding: 3rem 6%;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .section-header h2 {
+      font-weight: 500;
+      font-size: 2rem;
+      color: #26211e;
+      letter-spacing: -0.01em;
+    }
+    .section-header i {
+      color: var(--primary);
+      font-size: 2rem;
+      opacity: 0.7;
+    }
+
+    /* food grid — high density, many items */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem 1.5rem;
+    }
+
+    .food-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: 0.2s ease;
+      border: 1px solid #f0e6df;
+    }
+    .food-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--hover-shadow);
+    }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #e8dbd2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-content {
+      padding: 1rem 1rem 1.2rem;
+    }
+    .food-card h3 {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+      color: #201c19;
+    }
+    .desc {
+      color: var(--text-light);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.8rem;
+    }
+    .price-rating {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0.6rem 0 1rem;
+    }
+    .price {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+    .stars {
+      color: #c0a572;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+    }
+    .add-btn {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.5rem 0;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .add-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* category pills (refined) */
+    .category-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.8rem 0 2.5rem;
+    }
+    .cat-pill {
+      background: white;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 450;
+      border: 1px solid var(--border-light);
+      color: var(--text-light);
+      transition: 0.15s;
+      font-size: 0.95rem;
+      cursor: default;
+    }
+    .cat-pill i { margin-right: 8px; color: var(--primary); }
+    .cat-pill:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .cat-pill:hover i { color: white; }
+
+    /* offer banner (mature) */
+    .offer-banner {
+      background: #26211e;
+      border-radius: 28px;
+      padding: 2.8rem 3rem;
+      color: #f0eae5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2rem 0;
+    }
+    .offer-banner h3 {
+      font-size: 2rem;
+      font-weight: 450;
+      color: #fae1d2;
+    }
+    .offer-banner span {
+      background: #382e28;
+      padding: 0.5rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #ffc7ae;
+    }
+
+    /* page tabs (navigation inside pages) */
+    .page-tabs {
+      display: flex;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.6rem;
+      margin: 0 6% 1.5rem;
+    }
+    .page-tab {
+      font-weight: 500;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      background: white;
+      border: 1px solid var(--border-light);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .page-tab i { margin-right: 6px; color: var(--primary); }
+    .page-tab.active, .page-tab:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .page-tab.active i, .page-tab:hover i { color: white; }
+
+    /* pages */
+    .page { display: none; }
+    .page.active-page { display: block; }
+
+    /* restaurant cards */
+    .resto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 2rem;
+    }
+    .resto-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-light);
+    }
+    .resto-img {
+      font-size: 2.8rem;
+      background: #f0e4db;
+      width: 100%;
+      border-radius: 20px;
+      padding: 1.2rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    /* cart / checkout */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      background: white;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      border: 1px solid var(--border-light);
+      margin: 1rem 0;
+    }
+    .checkout-btn {
+      background: var(--primary);
+      border: none;
+      color: white;
+      padding: 1rem 3rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .about-card, .contact-card {
+      background: white;
+      border-radius: 40px;
+      padding: 2.8rem;
+      border: 1px solid var(--border-light);
+    }
+
+    /* footer */
+    .footer {
+      background: #1b1714;
+      color: #cdc3bc;
+      padding: 2.5rem 6% 1.8rem;
+      margin-top: 4rem;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .social i {
+      font-size: 1.4rem;
+      margin-left: 1.5rem;
+      color: #9f9289;
+      transition: 0.2s;
+    }
+    .social i:hover { color: var(--primary); }
+
+    @media (max-width: 700px) {
+      .navbar { flex-direction: column; gap: 0.8rem; }
+      .hero-text h1 { font-size: 2.2rem; }
+      .food-grid { gap: 1rem; }
+    }
+
+    /* high‑density food imagery (all unsplash, realistic) */
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo"><span>kikuu</span> prime</div>
+    <div class="nav-links">
+      <a href="#" class="active" data-page="home"><i class="fas fa-home"></i> Home</a>
+      <a href="#" data-page="menu"><i class="fas fa-rectangle-list"></i> Menu</a>
+      <a href="#" data-page="restaurants"><i class="fas fa-store-alt"></i> Restaurants</a>
+      <a href="#" data-page="cart"><i class="fas fa-bag-shopping"></i> Cart</a>
+      <a href="#" data-page="about"><i class="fas fa-circle-info"></i> About</a>
+      <a href="#" data-page="contact"><i class="fas fa-at"></i> Contact</a>
+    </div>
+    <div class="nav-icons">
+      <i class="fas fa-magnifying-glass"></i>
+      <i class="fas fa-user-large"></i>
+      <i class="fas fa-bag-shopping"></i>
+    </div>
+  </nav>
+
+  <!-- page container -->
+  <div id="home-page" class="page active-page">
+    <!-- hero -->
+    <div class="hero">
+      <div class="hero-text">
+        <h1>exceptional dining, <strong>always</strong><br>within reach</h1>
+        <p>Curated restaurants. Crafted meals. Delivered.</p>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search for dishes or restaurants...">
+          <button>Find</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&auto=format" alt="Bowl of fresh salad">
+      </div>
+    </div>
+
+    <!-- categories refined -->
+    <div class="section">
+      <div class="category-row">
+        <span class="cat-pill"><i class="fas fa-pizza-slice"></i> Pizza</span>
+        <span class="cat-pill"><i class="fas fa-burger"></i> Burgers</span>
+        <span class="cat-pill"><i class="fas fa-drumstick-bite"></i> African</span>
+        <span class="cat-pill"><i class="fas fa-cake-candles"></i> Desserts</span>
+        <span class="cat-pill"><i class="fas fa-wine-glass-alt"></i> Drinks</span>
+        <span class="cat-pill"><i class="fas fa-fish"></i> Seafood</span>
+        <span class="cat-pill"><i class="fas fa-bowl-food"></i> Bowls</span>
+      </div>
+    </div>
+
+    <!-- FEATURED — many items (12 dishes) -->
+    <div class="section">
+      <div class="section-header"><h2>featured this week</h2><i class="fas fa-utensils"></i></div>
+      <div class="food-grid">
+        <!-- 1 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&auto=format" alt="pizza"></div><div class="card-content"><h3>Margherita pizza</h3><div class="desc">san marzano, basil, evoo</div><div class="price-rating"><span class="price">$14.9</span><span class="stars">★★★★½</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 2 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&auto=format" alt="burger"></div><div class="card-content"><h3>Double smash</h3><div class="desc">angus, cheddar, caramelized</div><div class="price-rating"><span class="price">$16.2</span><span class="stars">★★★★★</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 3 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1630381796593-6a72c475dc08?w=400&auto=format" alt="jollof"></div><div class="card-content"><h3>Jollof & chicken</h3><div class="desc">smoked chicken, plantain</div><div class="price-rating"><span class="price">$18.5</span><span class="stars">★★★★★</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 4 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&auto=format" alt="dessert"></div><div class="card-content"><h3>Lava cake</h3><div class="desc">chocolate center, ice cream</div><div class="price-rating"><span class="price">$9.9</span><span class="stars">★★★★½</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 5 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&auto=format" alt="pizza"></div><div class="card-content"><h3>Diavola</h3><div class="desc">spicy salami, chili</div><div class="price-rating"><span class="price">$15.9</span><span class="stars">★★★★☆</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 6 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&auto=format" alt="burger"></div><div class="card-content"><h3>BBQ bacon</h3><div class="desc">bacon, onion rings</div><div class="price-rating"><span class="price">$17.4</span><span class="stars">★★★★★</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 7 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&auto=format" alt="african"></div><div class="card-content"><h3>Egusi & fufu</h3><div class="desc">assorted meat, veg</div><div class="price-rating"><span class="price">$19.2</span><span class="stars">★★★★★</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 8 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&auto=format" alt="bowl"></div><div class="card-content"><h3>Poke bowl</h3><div class="desc">salmon, avocado, rice</div><div class="price-rating"><span class="price">$16.8</span><span class="stars">★★★★☆</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 9 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&auto=format" alt="steak"></div><div class="card-content"><h3>Ribeye steak</h3><div class="desc">herb butter, fries</div><div class="price-rating"><span class="price">$32.0</span><span class="stars">★★★★★</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 10 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&auto=format" alt="pasta"></div><div class="card-content"><h3>Pasta vongole</h3><div class="desc">clams, white wine</div><div class="price-rating"><span class="price">$21.5</span><span class="stars">★★★★½</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 11 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1627308595171-d1b5d67115eb?w=400&auto=format" alt="seafood"></div><div class="card-content"><h3>Grilled octopus</h3><div class="desc">lemon, oregano</div><div class="price-rating"><span class="price">$27.9</span><span class="stars">★★★★☆</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <!-- 12 -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?w=400&auto=format" alt="burger"></div><div class="card-content"><h3>Black truffle</h3><div class="desc">truffle aioli, arugula</div><div class="price-rating"><span class="price">$22.4</span><span class="stars">★★★★★</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+      </div>
+    </div>
+
+    <!-- special offers refined -->
+    <div class="section">
+      <div class="offer-banner">
+        <h3><i class="fas fa-tag"></i> first order · 20% off</h3>
+        <span>code: PRIME20</span>
+        <span>free delivery > $30</span>
+      </div>
+    </div>
+  </div> <!-- end home -->
+
+  <!-- MENU page (more food) -->
+  <div id="menu-page" class="page">
+    <div class="section">
+      <div class="section-header"><h2>full menu</h2><i class="fas fa-rectangle-list"></i></div>
+      <div class="food-grid">
+        <!-- repeat more items (8) -->
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=400&auto=format" alt="pizza"></div><div class="card-content"><h3>Quattro formaggi</h3><div class="desc">four cheese blend</div><div class="price-rating"><span class="price">$16.5</span><span class="stars">★★★★½</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=400&auto=format" alt="pizza"></div><div class="card-content"><h3>Pepperoni</h3><div class="desc">double pepperoni</div><div class="price-rating"><span class="price">$15.9</span><span class="stars">★★★★★</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1634487359985-fa89330bcd3b?w=400&auto=format" alt="african"></div><div class="card-content"><h3>Nigerian suya</h3><div class="desc">spiced beef, yaji</div><div class="price-rating"><span class="price">$14.9</span><span class="stars">★★★★★</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&auto=format" alt="dessert"></div><div class="card-content"><h3>Berry cheesecake</h3><div class="desc">mixed berries</div><div class="price-rating"><span class="price">$8.9</span><span class="stars">★★★★☆</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&auto=format" alt="salad"></div><div class="card-content"><h3>Kale caesar</h3><div class="desc">parmesan, croutons</div><div class="price-rating"><span class="price">$11.2</span><span class="stars">★★★★½</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+        <div class="food-card"><div class="card-img"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&auto=format" alt="steak"></div><div class="card-content"><h3>Beef tenderloin</h3><div class="desc">red wine jus</div><div class="price-rating"><span class="price">$39.0</span><span class="stars">★★★★★</span></div><button class="add-btn"><i class="fas fa-cart-plus"></i>add</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESTAURANTS page -->
+  <div id="restaurants-page" class="page">
+    <div class="section">
+      <div class="section-header"><h2>restaurants</h2><i class="fas fa-store-alt"></i></div>
+      <div class="resto-grid">
+        <div class="resto-card"><div class="resto-img"><i class="fas fa-pizza-slice"></i></div><h3>Pizzeria Moderna</h3><p>4.5 ★ (980+)</p><button class="add-btn" style="margin-top:1rem;">explore</button></div>
+        <div class="resto-card"><div class="resto-img"><i class="fas fa-burger"></i></div><h3>Burger theory</h3><p>4.7 ★ (2.3k)</p><button class="add-btn" style="margin-top:1rem;">explore</button></div>
+        <div class="resto-card"><div class="resto-img"><i class="fas fa-drumstick-bite"></i></div><h3>Afro feast</h3><p>4.8 ★ (1.8k)</p><button class="add-btn" style="margin-top:1rem;">explore</button></div>
+        <div class="resto-card"><div class="resto-img"><i class="fas fa-fish"></i></div><h3>The oyster bar</h3><p>4.6 ★ (670)</p><button class="add-btn" style="margin-top:1rem;">explore</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART + CHECKOUT -->
+  <div id="cart-page" class="page">
+    <div class="section">
+      <div class="section-header"><h2>your cart</h2><i class="fas fa-bag-shopping"></i></div>
+      <div class="cart-item"><span><i class="fas fa-pizza-slice"></i> Margherita pizza</span> <span>$14.90</span></div>
+      <div class="cart-item"><span><i class="fas fa-burger"></i> Double smash</span> <span>$16.20</span></div>
+      <div class="cart-item"><span><i class="fas fa-drumstick-bite"></i> Jollof & chicken</span> <span>$18.50</span></div>
+      <div class="cart-item"><span><i class="fas fa-cake-candles"></i> Lava cake</span> <span>$9.90</span></div>
+      <div style="text-align:right; font-size:1.8rem; font-weight:500; margin:2rem 0;">$59.50</div>
+      <button class="checkout-btn"><i class="fas fa-lock"></i> secure checkout</button>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about-page" class="page">
+    <div class="section about-card">
+      <h2 style="font-weight:500; margin-bottom:1rem;">about kikuu prime</h2>
+      <p style="color:var(--text-light);">We collaborate with exceptional chefs and restaurants to bring you a seamless dining experience. Every dish is crafted with care. <br><br>Est. 2024</p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact-page" class="page">
+    <div class="section contact-card">
+      <h2 style="font-weight:500;">contact</h2>
+      <p><i class="fas fa-envelope"></i> hello@kikuuprime.com</p>
+      <p><i class="fas fa-phone"></i> +1 (212) 555 0192</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© kikuu prime · all rights reserved</p>
+      <div class="social">
+        <i class="fab fa-instagram"></i><i class="fab fa-x-twitter"></i><i class="fab fa-linkedin-in"></i>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const pages = {
+        home: document.getElementById('home-page'),
+        menu: document.getElementById('menu-page'),
+        restaurants: document.getElementById('restaurants-page'),
+        cart: document.getElementById('cart-page'),
+        about: document.getElementById('about-page'),
+        contact: document.getElementById('contact-page')
+      };
+      function setActive(pageId) {
+        Object.values(pages).forEach(p => p.classList.remove('active-page'));
+        if(pages[pageId]) pages[pageId].classList.add('active-page');
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if(link.dataset.page === pageId) link.classList.add('active');
+        });
+      }
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          setActive(link.dataset.page);
+        });
+      });
+      setActive('home');
+    })();
+  </script>
+  <!-- high‑quality food images from unsplash (realistic) -->
+</body>
+</html>
